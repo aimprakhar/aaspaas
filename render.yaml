@@ -1,0 +1,26 @@
+# Render Blueprint — deploys this as a static site with the routing rule
+# a Vite + React Router SPA needs (every path serves index.html so deep
+# links like /browse or /profile/:id don't 404 on refresh).
+#
+# To use: push this repo to GitHub, then in Render choose
+# "New +" -> "Blueprint" and point it at the repo. Render will prompt you
+# for VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY during setup.
+#
+# (You can also skip this file entirely and set everything up by hand in
+# the dashboard instead — see README.md for those steps.)
+
+services:
+  - type: web
+    name: aaspaas
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
